@@ -1,0 +1,70 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-inter: "Inter", system-ui, sans-serif;
+  --font-instrument: "Instrument Serif", Georgia, serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  height: 100%;
+  background-color: #F7F4EE;
+  color: #111111;
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+/* Green underline reveal on WhatsApp word */
+.whatsapp-word {
+  position: relative;
+  display: inline-block;
+}
+
+.whatsapp-word::after {
+  content: "";
+  position: absolute;
+  bottom: 2px;
+  left: 0;
+  right: 0;
+  height: 3px;
+  background: #25D366;
+  border-radius: 2px;
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: underline-reveal 0.6s 1.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}
+
+@keyframes underline-reveal {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+/* Lifecycle step active */
+.lifecycle-step-active {
+  background-color: #6366F1;
+  color: #ffffff;
+  box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+/* Input focus ring */
+.login-input:focus {
+  outline: none;
+  border-color: #6366F1;
+  background-color: #ffffff;
+  box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+/* Scrollbar hidden */
+::-webkit-scrollbar {
+  display: none;
+}
